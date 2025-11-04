@@ -1,0 +1,140 @@
+{
+  "examples": [
+    {
+      "id": "referral",
+      "input": "Add a referral system so users can share a link and get ₹100 wallet credit.",
+      "thinking_logs": [
+        "Connecting to codebase: searching wallet module",
+        "Scanning wallet and user modules",
+        "Pulling capacity from JIRA: Sprint 24"
+      ],
+      "response": {
+        "verdict": "Risky",
+        "summary": "Feasible, but current backend and frontend are near full capacity.",
+        "reasons": [
+          "Needs new API and idempotent credit logic",
+          "Fraud checks missing in wallet module",
+          "Frontend bandwidth is stretched with dashboard work"
+        ],
+        "resources_required": {
+          "backend": "1 dev",
+          "frontend": "1 dev",
+          "qa": "shared ok"
+        },
+        "current_bandwidth": {
+          "backend_utilization": "80%",
+          "frontend_utilization": "92%",
+          "qa_utilization": "60%"
+        },
+        "confidence": "65%",
+        "impact": "Can proceed if one low-priority frontend task is deferred.",
+        "next_steps": [
+          "Reassign one frontend task from Sprint 24",
+          "Confirm backend allocation and add fraud checks"
+        ],
+        "follow_up": [
+          {
+            "label": "Create summary doc & email PM",
+            "action_id": "create_doc_email"
+          },
+          {
+            "label": "Set up 30-min team call",
+            "action_id": "schedule_call"
+          }
+        ],
+        "tags": ["wallet", "backend", "fraud"]
+      }
+    },
+    {
+      "id": "bandwidth",
+      "input": "Are all developers booked right now?",
+      "thinking_logs": [
+        "Connecting to JIRA: Sprint 24",
+        "Aggregating assigned issues per dev",
+        "Computing utilization by role"
+      ],
+      "response": {
+        "verdict": "Feasible with reshuffle",
+        "summary": "Backend has 22% spare capacity; frontend is near full.",
+        "reasons": [
+          "Two backend devs have light integration tickets",
+          "Frontend handling multiple parallel UI stories",
+          "QA capacity available to share"
+        ],
+        "resources_required": {
+          "backend": "2 devs",
+          "frontend": "1 dev (stretch)",
+          "qa": "shared ok"
+        },
+        "current_bandwidth": {
+          "backend_utilization": "78%",
+          "frontend_utilization": "98%",
+          "qa_utilization": "60%"
+        },
+        "confidence": "75%",
+        "impact": "Small customer project possible if one UI task is deferred.",
+        "next_steps": [
+          "Shift one low-priority UI task",
+          "Use QA as shared resource for extra testing"
+        ],
+        "follow_up": [
+          {
+            "label": "Create summary doc & email PM",
+            "action_id": "create_doc_email"
+          },
+          {
+            "label": "Set up 30-min team call",
+            "action_id": "schedule_call"
+          }
+        ],
+        "tags": ["bandwidth", "jira", "capacity"]
+      }
+    },
+    {
+      "id": "migration",
+      "input": "Can we migrate Firebase to Supabase?",
+      "thinking_logs": [
+        "Scanning codebase: Firebase auth, Firestore queries, cloud functions",
+        "Evaluating data model coupling",
+        "Checking team skill tags for SQL/Supabase"
+      ],
+      "response": {
+        "verdict": "Unrealistic",
+        "summary": "Team lacks capacity and prior Supabase migration experience.",
+        "reasons": [
+          "Auth, triggers, and data model tied to Firebase",
+          "No Supabase experience tagged in current team",
+          "Requires staged testing environment"
+        ],
+        "resources_required": {
+          "backend": "2 devs (SQL experience)",
+          "frontend": "0",
+          "qa": "1 dev"
+        },
+        "current_bandwidth": {
+          "backend_utilization": "88%",
+          "frontend_utilization": "90%",
+          "qa_utilization": "55%"
+        },
+        "confidence": "80%",
+        "impact": "Needs contractor or upskilling before attempting migration.",
+        "next_steps": [
+          "Run small export/import spike with QA",
+          "Find Supabase mentor or external support"
+        ],
+        "follow_up": [
+          {
+            "label": "Create summary doc & email PM",
+            "action_id": "create_doc_email"
+          },
+          {
+            "label": "Set up 30-min team call",
+            "action_id": "schedule_call"
+          }
+        ],
+        "tags": ["migration", "db", "auth"]
+      }
+    }
+  ]
+}
+
